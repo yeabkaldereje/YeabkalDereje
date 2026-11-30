@@ -226,8 +226,14 @@
         <button type="button" class="btn btn-ghost btn-sm case-open" data-project="${p.id}">View ${items.length} pieces
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
       </div>
-      <div class="strip" data-strip="${p.id}" role="group" aria-label="${esc(p.name)} work">
-        ${items.map((w, i) => `<button type="button" data-cursor="View" data-i="${i}" aria-label="Open ${esc(w.t)}"><img src="${src(w, 'sm')}" width="${w.w}" height="${w.h}" alt="${esc(w.a)}" loading="lazy" decoding="async" draggable="false"></button>`).join('')}
+      <div class="strip-wrap">
+        <div class="strip-nav">
+          <button type="button" class="strip-arrow" data-dir="-1" aria-label="Scroll left" title="Scroll left" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="strip-arrow" data-dir="1" aria-label="Scroll right" title="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="strip" data-strip="${p.id}" role="group" aria-label="${esc(p.name)} work">
+          ${items.map((w, i) => `<button type="button" data-cursor="View" data-i="${i}" aria-label="Open ${esc(w.t)}"><img src="${src(w, 'sm')}" width="${w.w}" height="${w.h}" alt="${esc(w.a)}" loading="lazy" decoding="async" draggable="false"></button>`).join('')}
+        </div>
       </div>
     </article>`;
   }).join('');
@@ -282,6 +288,23 @@
     const id = open ? open.dataset.project : thumb && thumb.closest('.strip').dataset.strip;
     if (!id) return;
     openLightbox(WORKS.filter(w => w.p === id), thumb ? +thumb.dataset.i : 0);
+  });
+
+  /* left / right arrows for each project strip */
+  $$('.strip-wrap').forEach(wrap => {
+    const s = $('.strip', wrap), prev = $('[data-dir="-1"]', wrap), next = $('[data-dir="1"]', wrap);
+    const update = () => {
+      prev.disabled = s.scrollLeft <= 2;
+      next.disabled = s.scrollLeft + s.clientWidth >= s.scrollWidth - 2;
+    };
+    s.addEventListener('scroll', update, { passive: true });
+    s.addEventListener('load', update, true);
+    addEventListener('resize', update);
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('.strip-arrow'); if (!b || b.disabled) return;
+      s.scrollBy({ left: +b.dataset.dir * s.clientWidth * .85, behavior: reduced ? 'auto' : 'smooth' });
+    });
+    update();
   });
 
   /* drag-to-scroll for the project strips (mouse only; touch scrolls natively) */

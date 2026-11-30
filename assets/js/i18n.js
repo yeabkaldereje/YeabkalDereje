@@ -164,7 +164,7 @@
     'What is it for, when do you need it, and any links or examples.': 'ለምን ነው፣ መቼ ይፈልጉታል፣ እንዲሁም ማንኛውም አገናኝ ወይም ምሳሌ።',
     'Image viewer': 'የምስል መመልከቻ', 'Close': 'ዝጋ', 'Previous': 'ቀዳሚ', 'Next': 'ቀጣይ', 'Command menu': 'የትዕዛዝ ማውጫ',
     'Jump to a section, copy email, toggle theme…': 'ወደ ክፍል ይሂዱ፣ ኢሜይል ይቅዱ፣ ገጽታ ይቀይሩ…', 'Search commands': 'ትዕዛዞችን ፈልግ',
-    'View': 'ክፈት'
+    'View': 'ክፈት', 'Scroll left': 'ወደ ግራ ሸብልል', 'Scroll right': 'ወደ ቀኝ ሸብልል'
   };
 
   const store = new WeakMap(); // node -> {en, am}
