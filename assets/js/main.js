@@ -239,12 +239,26 @@
     return `<button type="button" class="chip" data-filter="${c}" aria-pressed="${c === 'all'}">${labels[c]}<sup>${n}</sup></button>`;
   }).join('');
 
-  gridEl.innerHTML = WORKS.map((w, i) => `<button type="button" class="card" data-cat="${w.c}" data-i="${i}" data-cursor="View" aria-label="Open ${esc(w.t)}">
+  /* the archive grid is built only when someone asks for it, so its ~44 images never slow the first load */
+  const archiveBtn = $('#archive-btn');
+  let archiveBuilt = false;
+  const archiveCount = $('#archive-count'); if (archiveCount) archiveCount.textContent = WORKS.length;
+  function setArchive(open) {
+    if (open && !archiveBuilt) {
+      archiveBuilt = true;
+      gridEl.innerHTML = WORKS.map((w, i) => `<button type="button" class="card" data-cat="${w.c}" data-i="${i}" data-cursor="View" aria-label="Open ${esc(w.t)}">
       <img src="${src(w, 'sm')}" width="${w.w}" height="${w.h}" alt="${esc(w.a)}" loading="lazy" decoding="async">
       <span class="cap"><b>${esc(w.t)}</b><small>${CAT[w.c]}</small></span></button>`).join('');
+    }
+    gridEl.hidden = filtersEl.hidden = !open;
+    archiveBtn.setAttribute('aria-expanded', String(open));
+    $('.am-closed', archiveBtn).hidden = open; $('.am-open', archiveBtn).hidden = !open;
+  }
+  archiveBtn.addEventListener('click', () => setArchive(gridEl.hidden));
 
   let currentFilter = 'all';
   function setFilter(f) {
+    setArchive(true);
     currentFilter = f;
     $$('.chip', filtersEl).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
     $$('.card', gridEl).forEach(card => {
@@ -365,10 +379,10 @@
     { g: 'Navigate', t: 'Experience', run: go('experience') },
     { g: 'Navigate', t: 'Services', run: go('services') },
     { g: 'Navigate', t: 'Contact', run: go('contact') },
-    ...(WORKS.some(w => w.c === 'brand') ? [{ g: 'Archive', t: 'Show only branding & logos', run: () => { go('grid')(); setFilter('brand'); } }] : []),
-    { g: 'Archive', t: 'Show only social media', run: () => { go('grid')(); setFilter('social'); } },
-    ...(WORKS.some(w => w.c === 'print') ? [{ g: 'Archive', t: 'Show only print & posters', run: () => { go('grid')(); setFilter('print'); } }] : []),
-    { g: 'Archive', t: 'Show everything', run: () => { go('grid')(); setFilter('all'); } },
+    ...(WORKS.some(w => w.c === 'brand') ? [{ g: 'Archive', t: 'Show only branding & logos', run: () => { setFilter('brand'); go('grid')(); } }] : []),
+    { g: 'Archive', t: 'Show only social media', run: () => { setFilter('social'); go('grid')(); } },
+    ...(WORKS.some(w => w.c === 'print') ? [{ g: 'Archive', t: 'Show only print & posters', run: () => { setFilter('print'); go('grid')(); } }] : []),
+    { g: 'Archive', t: 'Show everything', run: () => { setFilter('all'); go('grid')(); } },
     { g: 'Actions', t: 'Copy email address', hint: EMAIL, run: copyEmail },
     { g: 'Actions', t: 'Download CV (PDF)', run: () => { const a = document.createElement('a'); a.href = 'assets/Yeabkal_Dereje_CV.pdf'; a.download = ''; a.click(); } },
     { g: 'Actions', t: 'Toggle light / dark theme', run: toggleTheme },

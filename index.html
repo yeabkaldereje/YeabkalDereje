@@ -187,9 +187,15 @@
 
         <div class="archive-head reveal">
           <h3>The full archive</h3>
-          <div class="filters" id="filters" role="group" aria-label="Filter work by type"></div>
+          <div class="filters" id="filters" role="group" aria-label="Filter work by type" hidden></div>
         </div>
-        <div class="grid" id="grid"></div>
+        <div class="archive-more reveal">
+          <button type="button" class="btn btn-ghost" id="archive-btn" aria-expanded="false" aria-controls="grid">
+            <span class="am-closed">Show the full archive</span><span class="am-open" hidden>Hide the archive</span>
+            <sup id="archive-count"></sup>
+          </button>
+        </div>
+        <div class="grid" id="grid" hidden></div>
       </div>
     </section>
 

@@ -136,6 +136,10 @@
     'Course promos & quote series': 'የኮርስ ማስታወቂያዎችና የጥቅስ ተከታታይ', 'Education': 'ትምህርት', 'Series design': 'የተከታታይ ዲዛይን',
     'A repeatable template system for a training centre: course adverts, quote cards and awareness-month posts.': 'ለስልጠና ማዕከል የተሰራ ተደጋጋሚ የቴምፕሌት ሥርዓት፦ የኮርስ ማስታወቂያዎች፣ የጥቅስ ካርዶችና የግንዛቤ ወር ፖስቶች።'
   };
+  T['Show the full archive'] = 'ሙሉውን ማህደር አሳይ';
+  T['Hide the archive'] = 'ማህደሩን ደብቅ';
+  T['Small-bid auction platform'] = 'የአነስተኛ ዋጋ ጨረታ መድረክ';
+  T['Social posts for Tinishu, an Ethiopian small-bid auction site: product posts for each prize with its item code, bid fee and countdown, plus a launch post, all in one purple-and-yellow look.'] = 'ለትንሹ የተሰሩ ማህበራዊ ሚዲያ ፖስቶች፦ ለእያንዳንዱ ሽልማት የምርት ፖስት ከኮዱ፣ ከመወዳደሪያ ክፍያውና ከቀሪ ጊዜው ጋር፣ እንዲሁም የማስጀመሪያ ፖስት፤ ሁሉም በአንድ የሐምራዊና ቢጫ ገጽታ።';
   T['Education'] = 'ትምህርት';
 
   /* ---- element-level (mixed markup) overrides, keyed by normalised innerHTML ---- */
