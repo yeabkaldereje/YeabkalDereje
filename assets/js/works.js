@@ -8,6 +8,11 @@ window.WORKS = [{"f":"els-anywhere","t":"Wherever you are — weekly chance","c"
 {"f":"els-daily-500k","t":"Daily 500,000 birr chance","c":"social","p":"els","a":"Ethiopian Lottery Service post in Amharic: a phone showing the Diamond Instant Game next to a blue gem, with a daily 500,000 birr chance headline","w":720,"h":900},
 {"f":"els-24-hours","t":"25,000 birr in 24 hours","c":"social","p":"els","a":"Ethiopian Lottery Service post with a flamingo running past an alarm clock under a headline about winning 25,000 birr in 24 hours","w":720,"h":900},
 {"f":"els-road-car","t":"Instant Games — road and car","c":"social","p":"els","a":"Ethiopian Lottery Service Instant Games post with a phone inside a looping road, diamonds and a white car under a large Amharic headline","w":720,"h":900},
+{"f":"tinishu-iphone-18-pro-max","t":"iPhone 18 Pro Max — 26 days left","c":"social","p":"tinishu","a":"Tinishu auction post in Amharic: four iPhone 18 Pro Max phones in black, white, blue and red rising out of a shopping bag on a purple grid background, with the item code TIN-0013 and a bid fee of 85 birr","w":720,"h":890},
+{"f":"tinishu-steam-iron","t":"Win a steam iron — 1 day left","c":"social","p":"tinishu","a":"Tinishu auction post in Amharic with a blue steam iron on glowing purple rings beneath a large white and yellow headline, item code TIN-0008 and a 30 birr bid fee","w":720,"h":720},
+{"f":"tinishu-power-bank","t":"Power bank — 1 hour left","c":"social","p":"tinishu","a":"Tinishu auction post with a black power bank charging a phone on a purple podium, a countdown headline in Amharic, item code TIN-0009 and a 35 birr bid fee","w":720,"h":890},
+{"f":"tinishu-water-dispenser","t":"Win a hot and cold water dispenser","c":"social","p":"tinishu","a":"Tinishu auction post with a white hot and cold water dispenser on the left and a large Amharic headline on the right, item code TIN-0012 and a 55 birr bid fee","w":720,"h":720},
+{"f":"tinishu-win-big","t":"Bid small, win big","c":"social","p":"tinishu","a":"Tinishu launch post in Amharic with a hand holding a phone that shows the Tinishu website and an iPhone 18 Pro Max auction, under a white and orange headline","w":720,"h":890},
 {"f":"abol-real-prizes","t":"Real prizes, real winners","c":"social","p":"abol","a":"Abol Lottery post: two scratch cards held in a hand above floating prizes — tuk-tuk, motorbike, phone and laptop — under the headline Real Prizes Real Winners","w":720,"h":720},
 {"f":"abol-game-is-back","t":"Your trusted game is back","c":"social","p":"abol","a":"Abol Lottery relaunch post with two scratch cards, a bull, a motorbike, a phone and laptop over neon blue light beams","w":720,"h":720},
 {"f":"abol-one-scratch","t":"With one scratch","c":"social","p":"abol","a":"Abol Lottery post reading With One Scratch: Bajaj, Boda boda, Smart phones, with a crowned scratch card and prizes flying through falling banknotes","w":720,"h":890},
@@ -50,6 +55,17 @@ window.PROJECTS = [
    "Mobile & USSD promo"
   ],
   "blurb": "Social posts for Ethiopia's national lottery and its 100 Million Birr draw: a weekly-chances message, a how-to-play guide for the 8989 USSD line and the website, all in one gold-and-red look."
+ },
+ {
+  "id": "tinishu",
+  "name": "Tinishu",
+  "kind": "Small-bid auction platform",
+  "tags": [
+   "Social",
+   "Amharic type",
+   "Product-led"
+  ],
+  "blurb": "Social posts for Tinishu, an Ethiopian small-bid auction site: product posts for each prize with its item code, bid fee and countdown, plus a launch post, all in one purple-and-yellow look."
  },
  {
   "id": "abol",
