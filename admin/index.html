@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Yeabkal Dereje</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<main id="login" class="gate" hidden>
+  <div class="gate-card">
+    <p class="eyebrow">Admin</p>
+    <h1>Yeabkal Dereje<br><span>site manager</span></h1>
+
+    <!-- first time: paste token + choose a passphrase -->
+    <form id="setup" hidden autocomplete="off">
+      <p class="lead">One-time setup. Your GitHub token is encrypted with a passphrase and kept only in this browser.</p>
+      <label>GitHub token
+        <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      </label>
+      <label>New passphrase <small>(you type this each visit)</small>
+        <input id="pass1" type="password" autocomplete="new-password" minlength="6" required>
+      </label>
+      <label>Repository
+        <input id="repo" type="text" value="yeabkaldereje/yeabkaldereje" spellcheck="false" required>
+      </label>
+      <button class="btn primary" type="submit">Connect</button>
+      <p id="setup-err" class="err" role="alert"></p>
+      <details>
+        <summary>How do I get a token?</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+          <li>Repository access: <b>Only select repositories</b> → choose this site's repository.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+          <li>Expiration: pick the longest you are comfortable with, then <b>Generate</b> and paste it above.</li>
+        </ol>
+      </details>
+    </form>
+
+    <!-- later visits: just the passphrase -->
+    <form id="unlock" hidden autocomplete="off">
+      <label>Passphrase
+        <input id="pass2" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary" type="submit">Unlock</button>
+      <p id="unlock-err" class="err" role="alert"></p>
+      <button id="forget" class="link" type="button">Forget this browser</button>
+    </form>
+  </div>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <strong class="brand">Admin <span>· yeabkal.is-a.dev</span></strong>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" data-tab="works" aria-selected="true">Works <i id="n-works"></i></button>
+        <button role="tab" data-tab="projects" aria-selected="false">Projects <i id="n-projects"></i></button>
+        <button role="tab" data-tab="clients" aria-selected="false">Clients <i id="n-clients"></i></button>
+      </nav>
+      <div class="top-actions">
+        <a class="btn ghost sm" href="../" target="_blank" rel="noopener">View site ↗</a>
+        <button id="publish" class="btn primary" disabled>Publish <span id="pending"></span></button>
+        <button id="lock" class="btn ghost sm" title="Lock">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="status" class="status" role="status" hidden></div>
+
+    <!-- WORKS -->
+    <section id="tab-works" class="panel">
+      <div class="bar">
+        <button id="add-work" class="btn">＋ Add work</button>
+        <label class="inline">Project
+          <select id="f-project"></select>
+        </label>
+        <input id="f-q" type="search" placeholder="Search title…">
+      </div>
+      <ul id="works" class="cards"></ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="tab-projects" class="panel" hidden>
+      <div class="bar"><button id="add-project" class="btn">＋ Add project</button></div>
+      <ul id="projects" class="rows"></ul>
+      <p class="note">Amharic note: the site's አማ switch translates by exact English text. Brand-new or edited English text stays English in Amharic mode until a translation is added to <code>assets/js/i18n.js</code>.</p>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="tab-clients" class="panel" hidden>
+      <div class="bar"><button id="add-client" class="btn">＋ Add client logo</button></div>
+      <ul id="clients" class="logos"></ul>
+      <p class="note">Logos are resized to 140 px tall and shown in one tone on the site. Transparent PNG or SVG works best.</p>
+    </section>
+  </main>
+</div>
+
+<!-- ============ EDITOR DIALOG ============ -->
+<dialog id="dlg-work">
+  <form method="dialog" id="form-work">
+    <h2 id="dlg-work-title">Work</h2>
+    <div class="dz" id="dz">
+      <img id="dz-img" alt="" hidden>
+      <p id="dz-hint">Drop an image here or <label class="link">choose a file<input id="file" type="file" accept="image/*" hidden></label></p>
+    </div>
+    <label>Title <input id="w-t" required maxlength="120"></label>
+    <label>Description for screen readers <small>(alt text — describe the image)</small>
+      <textarea id="w-a" rows="3" required maxlength="400"></textarea>
+    </label>
+    <div class="two">
+      <label>Project <select id="w-p"></select></label>
+      <label>Category <select id="w-c">
+        <option value="social">Social media</option>
+        <option value="brand">Branding &amp; logos</option>
+        <option value="print">Print &amp; posters</option>
+        <option value="apparel">Apparel</option>
+      </select></label>
+    </div>
+    <p id="w-err" class="err" role="alert"></p>
+    <div class="dlg-actions">
+      <button value="cancel" class="btn ghost" type="button" id="w-cancel">Cancel</button>
+      <button class="btn primary" type="submit" id="w-ok">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-project">
+  <form method="dialog" id="form-project">
+    <h2 id="dlg-project-title">Project</h2>
+    <label>Name <input id="p-name" required maxlength="80"></label>
+    <label>Kind <small>(one line under the name)</small> <input id="p-kind" required maxlength="100"></label>
+    <label>Tags <small>(comma separated)</small> <input id="p-tags" maxlength="160"></label>
+    <label>Description <textarea id="p-blurb" rows="4" required maxlength="500"></textarea></label>
+    <p id="p-err" class="err" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" type="button" id="p-cancel">Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-client">
+  <form method="dialog" id="form-client">
+    <h2>Client logo</h2>
+    <div class="dz logo-dz" id="cdz">
+      <img id="cdz-img" alt="" hidden>
+      <p id="cdz-hint">Drop a logo here or <label class="link">choose a file<input id="cfile" type="file" accept="image/*" hidden></label></p>
+    </div>
+    <label>Client name <input id="c-name" required maxlength="80"></label>
+    <p id="c-err" class="err" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" type="button" id="c-cancel">Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>

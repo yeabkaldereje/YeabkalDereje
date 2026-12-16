@@ -211,7 +211,7 @@
   countEls.forEach(el => countIO.observe(el));
 
   /* ---------- work: featured cases + archive grid ---------- */
-  const src = (w, s) => `assets/img/work/${w.f}-${s}.webp`;
+  const src = (w, s) => `assets/img/work/${w.f}-${s}.${w.e || 'webp'}`;
   const casesEl = $('#cases'), gridEl = $('#grid'), filtersEl = $('#filters');
 
   casesEl.innerHTML = PROJECTS.map((p, n) => {
