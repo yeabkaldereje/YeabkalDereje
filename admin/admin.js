@@ -213,6 +213,7 @@ async function connect() {
   const info = await gh(`/repos/${S.repo}`);
   if (info.permissions && info.permissions.push === false) throw new Error('This token can read the repository but not write to it. Give it “Contents: Read and write”.');
   S.branch = info.default_branch || 'main';
+  if (info.full_name) S.repo = info.full_name; // canonical name, so a renamed repo never relies on redirects for writes
 }
 async function load() {
   const ref = await gh(`/repos/${S.repo}/git/ref/heads/${S.branch}`);
@@ -495,7 +496,7 @@ $('#setup').addEventListener('submit', async ev => {
   const btn = ev.submitter; if (btn) btn.disabled = true;
   try {
     Object.assign(S, { token, repo }); await connect();
-    const rec = await seal(token, repo, $('#pass1').value);
+    const rec = await seal(token, S.repo, $('#pass1').value);
     if (!store.set(rec)) say('info', 'This browser would not save the encrypted token, so you will sign in again next visit.');
     await enter();
   } catch (e) { err.textContent = explain(e); } finally { if (btn) btn.disabled = false; }
